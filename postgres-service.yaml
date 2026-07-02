@@ -1,0 +1,8 @@
+apiVersion: v1
+kind: Service
+metadata:
+  name: postgres-service
+spec:
+  type: ExternalName
+  externalName: kubernetes-spring-boot-postgres-kubernetes-spring-boot.k.aivencloud.com
+  

@@ -1,0 +1,53 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: app-deployment
+  labels:
+    app: kubernetes-spring-boot-demo
+spec:
+  replicas: 2
+  selector:
+    matchLabels:
+      app: kubernetes-spring-boot-demo
+  template:
+    metadata:
+      name: kubernetes-spring-boot-demo
+      labels:
+        app: kubernetes-spring-boot-demo
+    spec:
+      containers:
+        - name: kubernetes-spring-boot-demo
+          image: jakariaridoy/kubernetes-spring-boot-demo:1.0.1
+          imagePullPolicy: IfNotPresent
+          ports:
+            - containerPort: 11000
+              protocol: TCP
+          env:
+            - name: DB_HOST
+              valueFrom:
+                configMapKeyRef:
+                  name: postgres-config
+                  key: postgres-url
+            - name: DB_NAME
+              valueFrom:
+                configMapKeyRef:
+                  name: postgres-config
+                  key: postgres-db-name
+            - name: DB_PORT
+              valueFrom:
+                configMapKeyRef:
+                  name: postgres-config
+                  key: postgres-port
+            - name: DB_USER
+              valueFrom:
+                secretKeyRef:
+                  name: postgres-secret
+                  key: postgres-username
+            - name: DB_PASSWORD
+              valueFrom:
+                secretKeyRef:
+                  name: postgres-secret
+                  key: postgres-password
+
+      restartPolicy: Always
+      
